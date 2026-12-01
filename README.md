@@ -8,7 +8,7 @@ The example uses `@molarverse/pq-design` 0.1.2. Fields carry labels and units;
 the application owns state, validation and layout.
 
 ```bash
-npm install "https://github.com/MolarVerse/PQDesign/releases/download/v0.2.0/molarverse-pq-design-0.2.0.tgz"
+npm install "https://github.com/MolarVerse/PQDesign/releases/download/v0.2.2/molarverse-pq-design-0.2.2.tgz"
 ```
 
 ```tsx

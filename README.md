@@ -8,7 +8,7 @@ The example uses `@molarverse/pq-design` 0.1.2. Fields carry labels and units;
 the application owns state, validation and layout.
 
 ```bash
-npm install "https://github.com/MolarVerse/PQDesign/releases/download/v0.2.0/molarverse-pq-design-0.2.0.tgz"
+npm install "https://github.com/MolarVerse/PQDesign/releases/download/v0.2.2/molarverse-pq-design-0.2.2.tgz"
 ```
 
 ```tsx
@@ -43,3 +43,11 @@ Python applications vendor `python/pq_terminal.py` unchanged and require Rich
 13+ and rich-argparse 1.7+. See the [terminal guide](https://molarverse.github.io/PQDesign/terminal.html).
 
 [Source](https://github.com/MolarVerse/PQDesign) | [Releases](https://github.com/MolarVerse/PQDesign/releases) | [MIT license](LICENSE)
+
+### Responsive header check
+
+Keep the shared header grid: its actions column reserves enough width for the
+actual controls. An equal-width column can let actions spill into Search.
+App CI can use the composite action in `.github/actions/check-header` after
+installing the app. It measures the visible controls in Chromium at 29 viewport
+sizes and reports the control names and viewport for each collision.

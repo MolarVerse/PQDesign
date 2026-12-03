@@ -71,3 +71,8 @@ render previews, SSE heartbeats and repeated unchanged refreshes out of `info`.
 Use `terminal.log` for events: it is a plain Python logger, independent of any
 logger class installed by another package. Calling `configure_logging` again
 replaces its handler rather than duplicating messages.
+
+For remote web startup, vendor `python/pq_remote.py` unchanged and install
+`qrcode>=7.4`. Call `private_route(port)` only when remote mode is requested,
+then pass its result to `show_remote(port, link)`. The helper reads existing
+Serve settings and does not change routing or authorize users.

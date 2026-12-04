@@ -46,7 +46,7 @@ try {
        if (!markup.includes("Input") || !markup.includes("<input")) {
          throw new Error("Packed React control did not render");
        }
-       for (const name of ["styles.css", "tokens.css", "tokens.json", "terminal.py"]) {
+       for (const name of ["styles.css", "tokens.css", "tokens.json", "terminal.py", "remote.py"]) {
          if (!existsSync(require.resolve("@molarverse/pq-design/" + name))) {
            throw new Error(name + " is unavailable");
          }

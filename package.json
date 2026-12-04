@@ -1,6 +1,6 @@
 {
   "name": "@molarverse/pq-design",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Flat-mono design language (tokens, base styles, React primitives) shared by PQSetup, PQViewer and PQEnalyzer.",
   "license": "MIT",
   "type": "module",
@@ -22,6 +22,7 @@
     "./search-trigger.css": "./src/styles/search-trigger.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./tokens.json": "./tokens.json",
+    "./remote.py": "./python/pq_remote.py",
     "./terminal.py": "./python/pq_terminal.py"
   },
   "files": [
@@ -30,6 +31,7 @@
     "scripts",
     "tokens.json",
     "python/pq_terminal.py",
+    "python/pq_remote.py",
     "README.md"
   ],
   "scripts": {

@@ -1,11 +1,11 @@
 /*
  * MolarVerse flat-mono base: reset, typography, focus ring, status glyphs.
  *
- * Design language: IBM Carbon (Gray 10 theme), mono variant.
+ * Design language: IBM Carbon (Gray 10 theme), mono variant; blue-gray dark theme.
  *   - IBM Plex Mono everywhere, 8px spacing grid
  *   - square corners, hairline dividers, no shadows
  *   - focus = 2px solid accent, inset (outline-offset: -2px)
- *   - selected = dark fill (gray-80) or 2px accent edge
+ *   - selected = neutral fill, weight 600, 2px accent edge
  *   - fields = layer fill + 1px bottom border
  * Requires tokens.css.
  */

@@ -436,7 +436,7 @@
   width: max-content;
   max-width: 280px;
   padding: 8px 12px;
-  color: var(--on-selected);
+  color: var(--background);
   background: var(--ink);
   font: 0.8rem/1.45 var(--mono);
   font-weight: 400;
@@ -730,8 +730,10 @@
 }
 
 .option-chip.selected {
-  border-color: var(--accent);
-  color: var(--ink);
+  color: var(--on-selected);
+  background: var(--selected);
+  box-shadow: inset 0 -2px var(--accent);
+  font-weight: 600;
 }
 
 .option-chip.selected > svg {
@@ -927,11 +929,15 @@
 
 .command-group > button:hover,
 
-.command-group > button:focus-visible,
+.command-group > button:focus-visible {
+  background: var(--hover);
+}
 
 .command-group > button.selected {
-  background: var(--surface-subtle);
+  color: var(--on-selected);
+  background: var(--selected);
   box-shadow: inset 2px 0 0 var(--accent);
+  font-weight: 600;
 }
 
 .command-group > button[aria-disabled="true"] {

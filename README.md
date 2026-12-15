@@ -28,7 +28,8 @@ import { Field, Toggle, Modal } from "@molarverse/pq-design";
 Use `AppHeader` for the shared logo, title, search and actions layout. Keep mode
 switchers and health checks in each app. Use `HeaderStatus` for its check list,
 `HelpButton` and `HelpPanels` for help and keyboard shortcuts, and
-`AutoRefreshButton` next to the data it controls.
+`AutoRefreshButton` next to the data it controls, or in the header with a
+`label` when it covers the whole page.
 
 Use `SearchTrigger` for a desktop search bar that becomes a 44 px magnifier on
 phones. The app supplies the name, shortcut hint, open state, and popup. Use

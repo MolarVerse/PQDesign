@@ -70,7 +70,7 @@ map to CSS variables as follows:
 | `code`, `code-dark` | `--code-<name>` | `--code-number: #6929c4` |
 
 Use semantic roles such as `--ink`, `--muted`, `--surface`, `--border`,
-`--accent`, `--focus-color`, `--selected`, `--on-selected`, `--on-accent-soft` (text on `--accent-soft` highlights), `--success`,
+`--accent`, `--on-accent` (text on solid `--accent` fills), `--focus-color`, `--selected`, `--on-selected`, `--on-accent-soft` (text on `--accent-soft` highlights), `--success`,
 `--warning` and `--danger`. The token stylesheet sets `color-scheme: light` on
 `:root` and switches to `color-scheme: dark` under `:root[data-theme="dark"]`
 or `@media (prefers-color-scheme: dark)` when `data-theme="light"` is not set.

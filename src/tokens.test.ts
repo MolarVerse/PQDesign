@@ -44,6 +44,7 @@ const TEXT_PAIRS: readonly (readonly [string, string])[] = [
   ["muted", "surface-subtle"],
   ["accent", "surface"],
   ["on-selected", "selected"],
+  ["on-accent-soft", "accent-soft"],
   ["on-selected", "ink"],
   ["danger", "danger-soft"],
   ["success", "success-soft"],

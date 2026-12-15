@@ -64,15 +64,45 @@ map to CSS variables as follows:
 | JSON section | CSS naming | Example |
 | --- | --- | --- |
 | `font` | `--mono` | Font stack |
-| `color` | `--<name>`; `focus` becomes `--focus-color` | `--accent: #0f62fe` |
+| `color`, `color-dark` | `--<name>`; `focus` becomes `--focus-color` | `--accent: #0f62fe` |
 | `shape`, `space` | `--<name>` | `--radius: 0`, `--control: 32px` |
 | `type` | `--type-<name>` | `--type-base-size: 14px` |
-| `code` | `--code-<name>` | `--code-number: #6929c4` |
+| `code`, `code-dark` | `--code-<name>` | `--code-number: #6929c4` |
 
 Use semantic roles such as `--ink`, `--muted`, `--surface`, `--border`,
-`--accent`, `--focus-color`, `--success`, `--warning` and `--danger`. The token
-stylesheet also sets `color-scheme: light`. The base stylesheet supplies a
-two-pixel keyboard focus outline and default typography.
+`--accent`, `--focus-color`, `--selected`, `--on-selected`, `--success`,
+`--warning` and `--danger`. The token stylesheet sets `color-scheme: light` on
+`:root` and switches to `color-scheme: dark` under `:root[data-theme="dark"]`
+or `@media (prefers-color-scheme: dark)` when `data-theme="light"` is not set.
+The base stylesheet supplies a two-pixel keyboard focus outline and default
+typography.
+
+## Dark mode
+
+Tokens automatically follow the system `prefers-color-scheme` and respect an
+explicit `data-theme="light"` or `data-theme="dark"` attribute on `<html>`.
+Preferences persist under `localStorage` key `pq-theme` (shared across PQ apps
+on the same origin) and stay synced across tabs via the `storage` event.
+
+1. Apply the stored preference before first paint. Call `applyStoredTheme()` in
+   `main.tsx` before rendering, or inline `themeBootScript` in `index.html`
+   `<head>` to avoid a flash:
+
+```ts
+import { applyStoredTheme } from "@molarverse/pq-design";
+
+applyStoredTheme();
+```
+
+2. Place `<ThemeToggle />` in `AppHeader`'s `actions` slot. It cycles
+   `System → Light → Dark` and matches the other header icon buttons.
+3. Read `useResolvedScheme()` (`"light" | "dark"`) for non-CSS surfaces such as
+   3D viewer canvases and charts; it tracks both the stored preference and live
+   `prefers-color-scheme` changes. Use `useThemePreference()` when you need the
+   raw `"system" | "light" | "dark"` preference.
+4. Never hard-code colors in application stylesheets — always reference the
+   semantic CSS variables (including `--on-selected` for text on `--selected`
+   fills).
 
 ## Change and release
 

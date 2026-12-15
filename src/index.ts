@@ -27,3 +27,12 @@ export { useHealthProbe } from "./useHealthProbe";
 export { AutoRefreshButton } from "./AutoRefreshButton";
 export { DialogHeading } from "./DialogHeading";
 export { HelpButton, HelpPanels, type HelpPage } from "./HelpPanels";
+export {
+  applyStoredTheme,
+  themeBootScript,
+  useResolvedScheme,
+  useThemePreference,
+  type ResolvedScheme,
+  type ThemePreference,
+} from "./theme";
+export { ThemeToggle, type ThemeToggleProps } from "./ThemeToggle";

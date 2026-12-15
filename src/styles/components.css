@@ -65,7 +65,7 @@
 
 .command-search:hover {
   color: var(--ink-soft);
-  background: #e8e8e8;
+  background: var(--pressed);
 }
 
 .pq-tag {
@@ -194,7 +194,7 @@
 }
 
 .modal::backdrop {
-  background: rgb(22 22 22 / 50%);
+  background: var(--overlay);
 }
 
 .modal-header {
@@ -334,7 +334,7 @@
 }
 
 .notice button:hover {
-  background: rgb(0 0 0 / 6%);
+  background: var(--hover);
 }
 
 .form-grid {
@@ -395,7 +395,7 @@
 .field input:hover,
 
 .field select:hover {
-  background: #e8e8e8;
+  background: var(--pressed);
 }
 
 .field input:focus-visible,
@@ -436,7 +436,7 @@
   width: max-content;
   max-width: 280px;
   padding: 8px 12px;
-  color: #fff;
+  color: var(--on-selected);
   background: var(--ink);
   font: 0.8rem/1.45 var(--mono);
   font-weight: 400;
@@ -835,7 +835,7 @@
   scrollbar-width: none;
   border: 0;
   color: inherit;
-  background: rgb(29 31 30 / 30%);
+  background: var(--scrim);
 }
 
 .command-palette[open] {

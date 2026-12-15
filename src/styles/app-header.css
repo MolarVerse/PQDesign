@@ -1,6 +1,6 @@
 header.pq-app-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(148px, min(28vw, 440px)) minmax(max-content, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(148px, min(24vw, 440px)) minmax(max-content, 1fr);
   align-items: center;
   gap: 8px;
   min-height: 48px;

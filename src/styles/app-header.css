@@ -257,7 +257,7 @@ header.pq-app-header :is([data-header-action], .pq-auto-refresh, [role="tab"], .
 }
 
 .pq-header-files::backdrop {
-  background: rgb(29 31 30 / 30%);
+  background: var(--scrim);
 }
 
 .pq-dialog-heading {
@@ -504,6 +504,38 @@ header.pq-app-header .pq-help-trigger {
   cursor: pointer;
 }
 
+.pq-theme-toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--pq-header-icon-width, 32px);
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.pq-theme-toggle svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+
+.pq-theme-toggle:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.pq-theme-toggle:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
 dialog.pq-help-dialog {
   width: min(440px, calc(100% - 24px));
   max-height: calc(100dvh - 24px);
@@ -515,7 +547,7 @@ dialog.pq-help-dialog {
 }
 
 dialog.pq-help-dialog::backdrop {
-  background: rgb(29 31 30 / 30%);
+  background: var(--scrim);
 }
 
 .pq-help-dialog .modal-body {

@@ -1,5 +1,6 @@
 .gallery { max-width: 1040px; margin: 32px auto; border: 1px solid var(--border); background: var(--surface); }
 .gallery-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space); padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.gallery-header-actions { display: flex; align-items: center; gap: 8px; }
 .gallery-header h1 { margin: 0; font-size: 22px; font-weight: 600; }
 .gallery-header p { margin: 4px 0 0; color: var(--muted); }
 .gallery-body { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 32px; padding: 24px; }
@@ -9,7 +10,7 @@
 .gallery-summary span { color: var(--muted); }
 .gallery-summary output { text-align: right; }
 .gallery-action { min-height: var(--control); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; }
-.gallery-primary { margin-top: auto; color: var(--surface); background: var(--accent); border-color: var(--accent); }
+.gallery-primary { margin-top: auto; color: var(--on-selected); background: var(--accent); border-color: var(--accent); }
 .gallery-done { align-self: flex-end; margin-top: 24px; }
 @media (max-width: 760px) {
   .gallery { margin: 16px; }

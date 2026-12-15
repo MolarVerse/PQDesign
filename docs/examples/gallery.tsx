@@ -2,12 +2,14 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Gauge, Hash, Search, Thermometer } from "lucide-react";
 import {
+  applyStoredTheme,
   Choice,
   CommandPalette,
   ConditionRow,
   Field,
   Group,
   Modal,
+  ThemeToggle,
   Toggle,
   type Command,
 } from "@molarverse/pq-design";
@@ -35,9 +37,12 @@ function ComponentExample() {
     <main className="gallery">
       <header className="gallery-header">
         <div><h1>PQDesign</h1><p>Component example</p></div>
-        <button className="gallery-action" onClick={() => setSearch(true)}>
-          <Search size={16} aria-hidden="true" /> Search
-        </button>
+        <div className="gallery-header-actions">
+          <ThemeToggle />
+          <button className="gallery-action" onClick={() => setSearch(true)}>
+            <Search size={16} aria-hidden="true" /> Search
+          </button>
+        </div>
       </header>
       <div className="gallery-body">
         <section className="gallery-conditions">
@@ -87,4 +92,5 @@ function ComponentExample() {
   );
 }
 
+applyStoredTheme();
 createRoot(document.getElementById("root")!).render(<ComponentExample />);

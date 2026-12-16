@@ -1,17 +1,16 @@
-# Getting started
+# Get started
 
-![Native PQDesign dialog showing the updated target of 310 K.](_static/dialog.png)
+Install the package, render one control, then add a dialog and search.
 
 ## Install
 
-Use Node.js 20+ and a React project with CSS bundling:
-
 ```bash
 npm install react@19 react-dom@19 lucide-react@0.468 \
-  "https://github.com/MolarVerse/PQDesign/releases/download/v0.1.3/molarverse-pq-design-0.1.3.tgz"
+  "https://github.com/MolarVerse/PQDesign/releases/download/v0.5.0/molarverse-pq-design-0.5.0.tgz"
 ```
 
-Commit `package.json` and `package-lock.json`; reinstall with `npm ci`.
+You need Node.js 20 or newer and a React project that bundles CSS. Commit
+`package.json` and `package-lock.json`; reinstall with `npm ci`.
 
 ## Render a control
 
@@ -37,13 +36,40 @@ function TemperatureControl() {
 createRoot(document.getElementById("root")!).render(<TemperatureControl />);
 ```
 
-`Field` connects the label to its input. State and numeric validation stay
-in the application. Import application CSS after `styles.css`.
+`Field` ties the label and unit to the input. Your application keeps the
+state and checks the number. Import your own CSS after `styles.css`.
 
-## Dialog and search
+## Dialog
 
-The [component example](https://github.com/MolarVerse/PQDesign/blob/main/docs/examples/gallery.tsx)
-uses the released controls:
+`Modal` is a native dialog. Done, Escape or the close button ends it.
+
+```{image} _static/dialog-light.png
+:class: only-light
+:alt: Dialog with a Target field in kelvin set to 310 and a Done button
+```
+
+```{image} _static/dialog-dark.png
+:class: only-dark
+:alt: Dialog with a Target field in kelvin set to 310 and a Done button, dark theme
+```
+
+## Search
+
+`CommandPalette` filters your commands as you type. Arrow keys select, Enter
+runs, Escape closes.
+
+```{image} _static/command-palette-light.png
+:class: only-light
+:alt: Command search listing Temperature and Pressure under Conditions and Steps under Run
+```
+
+```{image} _static/command-palette-dark.png
+:class: only-dark
+:alt: Command search listing Temperature and Pressure under Conditions and Steps under Run, dark theme
+```
+
+<details>
+<summary>What each control in the example does</summary>
 
 | Action | Control | Behaviour |
 | --- | --- | --- |
@@ -53,15 +79,46 @@ uses the released controls:
 | Open dialog | `Modal` | Edit Target; Done, Escape or Close ends the dialog |
 | Search | `CommandPalette` | Filter commands; arrow keys select, Enter runs, Escape closes |
 
-![PQDesign command palette showing Conditions and Run groups.](_static/command-palette.png)
+The source is
+[gallery.tsx](https://github.com/MolarVerse/PQDesign/blob/main/docs/examples/gallery.tsx);
+[Reference](reference.md#reproduce-the-gallery) shows how to run it.
+
+</details>
+
+## Dark mode
+
+The tokens follow the system colour scheme. To let users choose, call
+`applyStoredTheme()` before the first render and put `<ThemeToggle />` in the
+header. The button cycles System, Light and Dark.
+[More on dark mode](reference.md#dark-mode).
+
+## Phones
+
+Page layout is yours. The example stacks its fields with one media query in
+`gallery.css`.
+
+```{image} _static/phone-components-light.png
+:class: only-light
+:width: 280px
+:alt: The same example on a phone, with fields stacked in one column
+```
+
+```{image} _static/phone-components-dark.png
+:class: only-dark
+:width: 280px
+:alt: The same example on a phone, with fields stacked in one column, dark theme
+```
+
+<details>
+<summary>Fonts, your own controls and manuals</summary>
 
 Dialogs and tooltips use the browser DOM. IBM Plex Mono is the preferred
 font; supply its font files when that exact face is required.
 
-## Existing controls and documentation
+Import `tokens.css` for your own controls. It supplies the variables, light
+and dark, without global component selectors.
 
-Import `tokens.css` for your own controls. It supplies variables without
-global component selectors. For manuals, load that versioned token copy
-before `docs/_static/pq-docs.css`. The shared adapter maps Furo variables on
-`body` and retains Furo's dark palette. See [Reference](reference.md#documentation-styling)
-for the mapping and [gallery reproduction](reference.md#reproduce-the-gallery).
+For a Sphinx manual, load that token copy before `docs/_static/pq-docs.css`.
+See [Documentation styling](reference.md#documentation-styling).
+
+</details>

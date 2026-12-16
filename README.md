@@ -4,8 +4,8 @@ Shared tokens, React controls and terminal presentation for the PQ tools.
 
 ![Released PQDesign controls in a React example: labelled fields with units, choice, toggles, grouped conditions and dialog action.](docs/_static/components.png)
 
-The example uses `@molarverse/pq-design` 0.1.2. Fields carry labels and units;
-the application owns state, validation and layout.
+The screenshot was taken with release 0.1.2 in light mode. Fields carry labels
+and units; the application owns state, validation and layout.
 
 ```bash
 npm install "https://github.com/MolarVerse/PQDesign/releases/download/v0.5.0/molarverse-pq-design-0.5.0.tgz"
@@ -24,12 +24,17 @@ import { Field, Toggle, Modal } from "@molarverse/pq-design";
 | `tokens.css` | Own controls or documentation theme |
 | `tokens.json` | Design values as data |
 | `terminal.py` | Shared Python wordmarks, help and event logs |
+| `remote.py` | Remote web startup instructions for Python apps |
 
 Use `AppHeader` for the shared logo, title, search and actions layout. Keep mode
 switchers and health checks in each app. Use `HeaderStatus` for its check list,
 `HelpButton` and `HelpPanels` for help and keyboard shortcuts, and
 `AutoRefreshButton` next to the data it controls, or in the header with a
 `label` when it covers the whole page.
+
+Dark mode: put `ThemeToggle` in the header actions. It cycles System, Light
+and Dark and stores the choice in the browser. See
+[Dark mode](https://molarverse.github.io/PQDesign/reference.html#dark-mode).
 
 Use `SearchTrigger` for a desktop search bar that becomes a 44 px magnifier on
 phones. The app supplies the name, shortcut hint, open state, and popup. Use

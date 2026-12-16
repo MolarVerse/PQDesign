@@ -1,10 +1,7 @@
 import { DialogHeading } from "./DialogHeading";
 import { useEffect, useRef, type ReactNode } from "react";
 
-/**
- * Carbon-style modal on top of the native <dialog>: square, white, hairline
- * header, Esc / backdrop / × all close it. Children mount only while open.
- */
+/** Native <dialog>; children mount only while open. */
 export default function Modal({
   open,
   title,

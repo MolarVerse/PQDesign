@@ -1,29 +1,49 @@
 # Terminal
 
-The Python renderer gives PQSetup, PQViewer and PQEnalyzer a common terminal
-identity. Its slant wordmarks follow the PQAnalysis CLI.
+One Python file gives PQSetup, PQViewer and PQEnalyzer the same start
+screen, help and event log.
 
-| Part | Behavior |
-| --- | --- |
-| Wordmark | Appears when it fits; narrow terminals show the app name |
-| Identity | App, installed version and interface |
-| Browser | Full URL, shown after the server is ready |
-| Events | Local server time, level and actual action |
-| Plain output | No ANSI for redirects, `NO_COLOR` or `TERM=dumb` |
+```text
+      ____  ____   _____      __
+     / __ \/ __ \ / ___/___  / /___  ______
+    / /_/ / / / / \__ \/ _ \/ __/ / / / __ \
+   / ____/ /_/ / ___/ /  __/ /_/ /_/ / /_/ /
+  /_/    \___\_\/____/\___/\__/\__,_/ .___/
+                                   /_/
+
+  PQSetup  0.11.0  Web
+────────────────────────────────────────────────
+
+  Browser   http://127.0.0.1:8765
+  Data      1 structure
+
+  Ctrl+C to stop
+
+10:07:58 INFO     Server ready
+```
+
+The slant wordmarks follow the PQAnalysis CLI. A narrow terminal shows the
+app name instead. `NO_COLOR` and `TERM=dumb` turn ANSI off. Redirected output
+is plain and compact:
+
+```text
+PQSetup  Web
+Data   1 structure
+Open   http://127.0.0.1:8765
+Stop   Ctrl+C
+```
 
 ## Use in a Python application
 
-After installing the design archive:
+Copy the renderer and the tokens from the installed design archive:
 
 ```bash
 cp node_modules/@molarverse/pq-design/python/pq_terminal.py my_app/_design_terminal.py
 cp node_modules/@molarverse/pq-design/tokens.json my_app/design/tokens.json
 ```
 
-Declare `rich>=13` and `rich-argparse>=1.7` as Python dependencies.
-Compare both vendored files with the archive in CI; change the renderer here.
-
-Use the application's installed version and token colors:
+Declare `rich>=13` and `rich-argparse>=1.7` as dependencies. Compare both
+copies with the archive in CI; change the renderer here, not in the app.
 
 ```python
 from ._design_terminal import Terminal
@@ -33,22 +53,23 @@ parser = terminal.argument_parser(prog="pqsetup")
 terminal.configure_logging("info")
 ```
 
-After successful server startup:
+Once the server answers:
 
 ```python
 terminal.startup(url, details=[("Data", dataset_summary)])
 terminal.log.info("Server ready")
 ```
 
-After building a desktop window:
+Once a desktop window is built:
 
 ```python
 terminal.desktop(details=[("Data", dataset_summary)])
 terminal.log.info("Desktop ready")
 ```
 
-The application owns URL validation, readiness, shutdown and event selection. The renderer
-does not open browsers, bind ports, monitor files or configure global loggers.
+Your application checks the URL, waits for readiness, shuts down and picks
+the events. The renderer does not open browsers, bind ports, watch files or
+configure global loggers.
 
 ## Logging
 
@@ -59,20 +80,38 @@ does not open browsers, bind ports, monitor files or configure global loggers.
 | `error` | Failed operations, with their reason |
 | `debug` | Detailed diagnostics; applications may include HTTP requests |
 
-Events go to stderr. Redirected logs remain plain, without padding:
+Events go to stderr with the local server time. Log an action after it
+succeeds.
+
+<details>
+<summary>What to keep out of info</summary>
+
+Health checks, frame fetches, render previews, SSE heartbeats and repeated
+unchanged refreshes.
+
+</details>
+
+<details>
+<summary>The logger and repeated setup</summary>
+
+`terminal.log` is a plain Python logger, independent of any logger class
+installed by another package. Calling `configure_logging` again replaces its
+handler rather than duplicating messages. Redirected logs stay plain, without
+padding:
 
 ```text
 15:16:55 INFO    Server ready
 15:17:02 INFO    Dataset updated
 ```
 
-Log completed actions after they succeed. Keep health checks, frame fetches,
-render previews, SSE heartbeats and repeated unchanged refreshes out of `info`.
-Use `terminal.log` for events: it is a plain Python logger, independent of any
-logger class installed by another package. Calling `configure_logging` again
-replaces its handler rather than duplicating messages.
+</details>
 
-For remote web startup, vendor `python/pq_remote.py` unchanged and install
-`qrcode>=7.4`. Call `private_route(port)` only when remote mode is requested,
-then pass its result to `show_remote(port, link)`. The helper reads existing
-Serve settings and does not change routing or authorize users.
+<details>
+<summary>Remote web startup</summary>
+
+Vendor `python/pq_remote.py` unchanged and install `qrcode>=7.4`. Call
+`private_route(port)` only when remote mode is requested, then pass its
+result to `show_remote(port, link)`. The helper reads existing Serve settings
+and does not change routing or authorize users.
+
+</details>

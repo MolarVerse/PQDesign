@@ -1,24 +1,48 @@
 # PQDesign
 
-Shared tokens, React controls and terminal presentation for scientific interfaces.
+`````{container} pq-hero
+One look for the PQ tools: design tokens, React controls and a terminal
+renderer that PQSetup, PQViewer and PQEnalyzer share.
 
-![PQDesign 0.1.2 controls in a React example: units beside field labels, select, toggles and grouped conditions.](_static/components.png)
+```{image} _static/components-light.png
+:class: only-light
+:alt: React example with labelled fields and units, a select, toggles and grouped conditions
+```
 
-This is a [React component example](https://github.com/MolarVerse/PQDesign/blob/main/docs/examples/gallery.tsx)
-captured with release 0.1.2 in light mode. `Field` associates a label and unit with a control;
-`ConditionRow` groups related inputs; `Toggle` changes a boolean value.
-The application owns state, validation and page layout.
+```{image} _static/components-dark.png
+:class: only-dark
+:alt: React example with labelled fields and units, a select, toggles and grouped conditions, dark theme
+```
+`````
 
-| Import from `@molarverse/pq-design` | Use |
-| --- | --- |
-| `styles.css` and React exports | Shared controls, header, theme switch, typography and focus styles |
-| `tokens.css` | Existing controls or documentation theme |
-| `tokens.json` | Font, colour (light and dark), shape and spacing values |
-| `terminal.py` | Python wordmarks, help and event logs |
-| `remote.py` | Remote web startup instructions |
+```bash
+npm install react@19 react-dom@19 lucide-react@0.468 \
+  "https://github.com/MolarVerse/PQDesign/releases/download/v0.5.0/molarverse-pq-design-0.5.0.tgz"
+```
 
-Start with the [visual guide](getting-started.md).
-See [Reference](reference.md) for properties, tokens and release checks.
+```tsx
+import { Field, Toggle, Modal } from "@molarverse/pq-design";
+import "@molarverse/pq-design/styles.css";
+```
+
+Node.js 20 or newer. The picture is the
+[example in this repository](https://github.com/MolarVerse/PQDesign/blob/main/docs/examples/gallery.tsx),
+built with release 0.5.0.
+
+```{container} pq-cards
+- [**Get started**](getting-started.md)
+  Install, render one control, open a dialog and search.
+- [**Controls**](reference.md#controls)
+  Every React export and the properties it needs.
+- [**Tokens and dark mode**](reference.md#tokens)
+  Colours, fonts and spacing as CSS variables.
+- [**Terminal**](terminal.md)
+  Wordmarks, help and event logs for Python tools.
+```
+
+Reference: [package exports](reference.md#package-exports) ·
+[manual styling](reference.md#documentation-styling) ·
+[release steps](reference.md#change-and-release)
 
 ```{toctree}
 :hidden:

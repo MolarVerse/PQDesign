@@ -157,25 +157,9 @@ of the Python application versions.
 
 ## Documentation styling
 
-Copy the versioned `tokens.css`, shared `docs/_static/pq-docs.css`,
-`pq-docs.js` and `pq-logo.png` into the manual's static assets;
-record their source and checksum. Load tokens first. The script makes
-unlinked figures open at full size; the logo also appears in narrow headers.
-Furo supplies navigation and search. The adapter overrides variables on
-`body`, where Furo defines them:
-
-```css
-body {
-  --font-stack: var(--mono);
-  --font-stack--monospace: var(--mono);
-}
-
-body[data-theme="light"] {
-  --color-foreground-primary: var(--ink);
-  --color-background-primary: var(--surface);
-  --color-brand-primary: var(--accent);
-}
-```
+The PQ manuals use Furo with two shared files from this repository. Copy
+them, the versioned `tokens.css` and `pq-logo.png` into the manual's static
+assets, and record their source and checksum.
 
 ```python
 html_logo = "_static/pq-logo.png"
@@ -184,10 +168,43 @@ html_css_files = ["pq-tokens.css", "pq-docs.css"]
 html_js_files = ["pq-docs.js"]
 ```
 
-The complete adapter also covers automatic light mode and retains Furo's
-dark palette. Keep application layouts and font files with the consumer.
+Load the tokens first. Light and dark both use the token colours.
+
+| File | What it does |
+| --- | --- |
+| `pq-docs.css` | Maps Furo's variables on `body` to the tokens; styles text, code, tables, notes and collapsible `<details>` |
+| `pq-docs.js` | Copies Furo's light or dark choice to `<html data-theme>` so the tokens follow it; links unlinked figures to their full size |
+
+Body text uses the reader's system sans-serif font; headings and code use the
+token mono stack. No webfont is loaded.
+
+### Start page and cards
+
+Two container classes build a start page:
+
+````markdown
+```{container} pq-hero
+One sentence that says what the tool does.
+
+![The main view](assets/screenshots/main-light.png)
+```
+
+```{container} pq-cards
+- [**First task**](getting-started.md)
+  One line about it.
+```
+````
+
+`pq-hero` sets a lead sentence above one wide screenshot and widens that
+page. `pq-cards` shows a list as a row of cards; each item starts with a
+link, and the whole card is clickable.
+
+To follow the theme, add each screenshot twice: the light one with the class
+`only-light`, the dark one with `only-dark`.
+
 `styles.css` includes global selectors such as `body`, `.notice` and
-`.command-palette`; `tokens.css` is the suitable input for an existing theme.
+`.command-palette`, so a manual loads `tokens.css` instead. Application
+layouts and font files stay with the consumer.
 
 ## Reproduce the gallery
 
@@ -196,14 +213,14 @@ into an empty directory, then run:
 
 ```bash
 npm install react@19 react-dom@19 lucide-react@0.468 \
-  "https://github.com/MolarVerse/PQDesign/releases/download/v0.1.2/molarverse-pq-design-0.1.2.tgz"
+  "https://github.com/MolarVerse/PQDesign/releases/download/v0.5.0/molarverse-pq-design-0.5.0.tgz"
 npm install --save-dev esbuild@0.25.12
 npx esbuild gallery.tsx --bundle --format=esm --jsx=automatic --outdir=dist
 cp gallery.html dist/index.html
 python3 -m http.server 9348 --bind 127.0.0.1 --directory dist
 ```
 
-Open <http://127.0.0.1:9348>. The figures were captured with release 0.1.2 in
-light mode at 1120 × 600: initial state; Target changed to 310 K with its dialog open;
-and command search open. Capture details are in
-[the image manifest](_static/components.source.json).
+Open <http://127.0.0.1:9348>. The figures in this manual were captured with
+release 0.5.0, light and dark, at 1120 × 550 (phone: 390 × 844): the initial
+state; Target changed to 310 K with its dialog open; and command search open.
+Capture details are in [the image manifest](_static/components.source.json).

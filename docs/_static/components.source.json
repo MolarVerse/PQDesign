@@ -1,13 +1,20 @@
 {
   "package": "@molarverse/pq-design",
-  "version": "0.1.2",
-  "archive": "https://github.com/MolarVerse/PQDesign/releases/download/v0.1.2/molarverse-pq-design-0.1.2.tgz",
-  "archive_integrity": "sha512-XG/MlJx/QxApcEZFgJeNmRrhfNm5oIW4Uhh/KJcPfF3ejPYXwnW6/e05ezvCUMTKc/Regw7DkTvYgXBErKN91A==",
-  "date": "2026-10-06",
+  "version": "0.5.0",
+  "archive": "https://github.com/MolarVerse/PQDesign/releases/download/v0.5.0/molarverse-pq-design-0.5.0.tgz",
+  "archive_integrity": "sha512-19hCs3PwxJ1JUnGFwRjHtzm41dXrtUxoV32N57gxTW//diCa75x8vqEZSDcjcNaovvESnpP8cO9jqSIe+NyLkg==",
+  "date": "2026-12-16",
+  "browser": "Chromium 155, headless, Linux",
   "viewport": {
     "width": 1120,
-    "height": 600
+    "height": 550
   },
+  "phone_viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "Browser colour scheme and localStorage key pq-theme set to light or dark",
+  "format": "256-colour PNG",
   "example": [
     "docs/examples/gallery.tsx",
     "docs/examples/gallery.css",
@@ -15,30 +22,63 @@
   ],
   "images": [
     {
-      "file": "components.png",
+      "file": "components-light.png",
       "state": "Initial component example",
-      "sha256": "b699e1b13abe7857f74585020dd366a9d1d991d26f84f89ed2d27c66e692fa7f"
+      "theme": "light",
+      "sha256": "152e95e67a29224cda8c8c52796622f80f9dcd66ebd95af3ea781a458c9dbc80"
     },
     {
-      "file": "dialog.png",
+      "file": "components-dark.png",
+      "state": "Initial component example",
+      "theme": "dark",
+      "sha256": "80ddac4809bc7c2226ebc379c9f9cee6b31ddb826dd95f077b462b54cd216cf9"
+    },
+    {
+      "file": "dialog-light.png",
       "state": "Target changed to 310 K; native dialog open",
-      "sha256": "24fdb041ec1bca2fdf4330fcc71e3c418687ab96a021ac884225fb87c5e1ccdd"
+      "theme": "light",
+      "sha256": "39a1c2e11bb37d16533c28829468da433c929953b1cc6a95af6c7488afa28fc1"
     },
     {
-      "file": "command-palette.png",
+      "file": "dialog-dark.png",
+      "state": "Target changed to 310 K; native dialog open",
+      "theme": "dark",
+      "sha256": "6625744be0328e415c3ea966bc3af3ef3d217649a8ead5fb467fa86b44cd471f"
+    },
+    {
+      "file": "command-palette-light.png",
       "state": "Command palette open with Conditions and Run groups",
-      "sha256": "8125782fbcc5824e07b979787bb841d7b4ebcc20bf28ec47d0128532f8818861"
+      "theme": "light",
+      "sha256": "926f20f0a7b601169cac143a80a5e70fe09c77da56ac970da69a0c789fe1e336"
+    },
+    {
+      "file": "command-palette-dark.png",
+      "state": "Command palette open with Conditions and Run groups",
+      "theme": "dark",
+      "sha256": "42a838fc4b424ce4706715e91ec979fc2f27c2de5270e97c0b0ec2144f8c2306"
+    },
+    {
+      "file": "phone-components-light.png",
+      "state": "Initial component example, 390 x 844",
+      "theme": "light",
+      "sha256": "bde0fcd642e631233ac3141d625338051d95687795cbf8a820a6d8ab5389c3b8"
+    },
+    {
+      "file": "phone-components-dark.png",
+      "state": "Initial component example, 390 x 844",
+      "theme": "dark",
+      "sha256": "732e7bc4f765da132bf82cdd33fccf43700364c6388e4efe7438c9de5dfd84bd"
     }
   ],
   "dependencies": {
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "lucide-react": "0.468.0",
     "esbuild": "0.25.12"
   },
   "source_sha256": {
-    "docs/examples/gallery.tsx": "089d29de9370fa015b17a7097e3f73add01a1121ff39b5e5234fd0e859caaeb4",
-    "docs/examples/gallery.css": "143421a4a680f535b6c2d9c9f4732cede03ada3804fa09f650635b86dc62af3c",
+    "docs/examples/gallery.tsx": "7183301da226f51c81b5a5d478d40fa39f5f6f366cd5b2b46a20c91b6b41314b",
+    "docs/examples/gallery.css": "afee3fd6365af98786f9c6d11b19545e276b009aa87927fe3b1453416bb9e524",
     "docs/examples/gallery.html": "02854737c4fd7729ba7856585b41df0c77989cf1649483470caec320c55671c0"
   }
 }

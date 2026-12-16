@@ -2,10 +2,10 @@
 
 Shared tokens, React controls and terminal presentation for the PQ tools.
 
-![Released PQDesign controls in a React example: labelled fields with units, choice, toggles, grouped conditions and dialog action.](docs/_static/components.png)
+![PQDesign controls in a React example: labelled fields with units, a select, toggles, grouped conditions and a dialog button.](docs/_static/components-light.png)
 
-The screenshot was taken with release 0.1.2 in light mode. Fields carry labels
-and units; the application owns state, validation and layout.
+The screenshot shows release 0.5.0. Fields carry labels and units; the
+application owns state, validation and layout.
 
 ```bash
 npm install "https://github.com/MolarVerse/PQDesign/releases/download/v0.5.0/molarverse-pq-design-0.5.0.tgz"
